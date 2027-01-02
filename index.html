@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>iFrame - Filmes &amp; Séries</title>
+  <link rel="icon" type="image/x-icon" sizes="16x16" href="assets/icon/16x16.ico">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="bar-left">
+        <a class="logo" href="#/" aria-label="iFrame Início">
+          <img src="assets/logo/logo.png" alt="iFrame">
+        </a>
+        <nav class="nav-desktop" aria-label="Menu principal">
+          <a href="#/" data-nav="">Início</a>
+          <a href="#/filmes" data-nav="filmes">Filmes</a>
+          <a href="#/series" data-nav="series">Séries</a>
+          <a href="#/categorias" data-nav="categorias">Categorias</a>
+          <a href="#/doar" data-nav="doar">Doações</a>
+        </nav>
+      </div>
+
+      <div class="bar-right">
+        <div class="header-search-wrap" id="header-search-wrap">
+          <button type="button" class="icon-btn search-trigger" id="header-search-btn" aria-label="Abrir busca" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <input class="header-search-input" id="q" type="search" placeholder="Buscar título, gênero, ano..." aria-label="Buscar título">
+          <button type="button" class="search-close-btn" id="header-search-close" aria-label="Fechar busca">✕</button>
+        </div>
+
+        <a href="#/pedidos" class="btn-pedidos" data-nav="pedidos">+ Pedidos</a>
+
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu lateral (Mobile) -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="mobile-drawer" aria-label="Menu lateral">
+    <div class="drawer-head">
+      <span>Menu</span>
+      <button type="button" class="icon-btn" id="drawer-close" aria-label="Fechar menu">✕</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#/" data-nav="">Início</a>
+      <a href="#/filmes" data-nav="filmes">Filmes</a>
+      <a href="#/series" data-nav="series">Séries</a>
+      <a href="#/categorias" data-nav="categorias">Categorias</a>
+      <a href="#/pedidos" data-nav="pedidos">+ Pedidos</a>
+      <a href="#/doar" data-nav="doar">Doações</a>
+    </nav>
+  </aside>
+
+  <main id="app">Carregando catálogo…</main>
+
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-disclaimer">
+        Este site não armazena nenhum arquivo em nosso servidor; apenas fornecemos links para conteúdo hospedado em serviços de terceiros.
+      </p>
+      <p class="footer-copy">© 2026 <strong>iFrame</strong> · Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="js/filmes.js"></script>
+  <script src="js/script.js?v=5"></script>
+</body>
+</html>
