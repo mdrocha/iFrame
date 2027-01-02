@@ -440,13 +440,19 @@ function requestsPage(){
     }
   });
 }
-
 function donate(){
   app.innerHTML = `<div class="donate"><h1>Apoie o iFrame</h1>
     <p>Este projeto é <b>100% gratuito e sem anúncios</b>. Sua doação, de qualquer valor, ajuda a mantê-lo assim.</p>
     ${DONATION_URL ? `<a class="btn" href="${esc(DONATION_URL)}" target="_blank" rel="noopener">Fazer uma doação</a>` : '<span class="sub">Link de doação ainda não configurado.</span>'}</div>`;
 }
-
+function discordPage(){
+  const invite = String(DISCORD_URL || "").trim();
+  app.innerHTML = `<div class="donate discord-box">
+    <h1>Comunidade no Discord</h1>
+    <p>O Discord é o nosso canal oficial para avisar sobre <b>atualizações do catálogo</b>, novidades, correções e melhorias no site. Se o iFrame algum dia sair do ar ou mudar de endereço, é por lá que vamos avisar primeiro e manter todo mundo informado.</p>
+    ${invite ? `<a class="btn btn-discord" href="${esc(invite)}" target="_blank" rel="noopener noreferrer">Entrar no servidor do Discord</a>` : '<span class="sub">Link do servidor do Discord ainda não configurado.</span>'}
+  </div>`;
+}
 /* ===== CONTROLE DO MENU LATERAL MOBILE E BARRA DE PESQUISA NO HEADER ===== */
 const drawer = document.getElementById("mobile-drawer");
 const backdrop = document.getElementById("drawer-backdrop");
