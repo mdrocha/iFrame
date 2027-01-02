@@ -430,7 +430,6 @@ function requestsPage(){
       form.reset();
       status.textContent = data.message || "Pedido enviado com sucesso!";
     } catch (err) {
-      // Falha de rede/CORS no envio em segundo plano: faz o envio normal do formulário
       if (err instanceof TypeError) {
         status.textContent = "Abrindo a página de envio…";
         form.submit();
@@ -440,11 +439,13 @@ function requestsPage(){
     }
   });
 }
+
 function donate(){
   app.innerHTML = `<div class="donate"><h1>Apoie o iFrame</h1>
     <p>Este projeto é <b>100% gratuito e sem anúncios</b>. Sua doação, de qualquer valor, ajuda a mantê-lo assim.</p>
     ${DONATION_URL ? `<a class="btn" href="${esc(DONATION_URL)}" target="_blank" rel="noopener">Fazer uma doação</a>` : '<span class="sub">Link de doação ainda não configurado.</span>'}</div>`;
 }
+
 function discordPage(){
   const invite = String(DISCORD_URL || "").trim();
   app.innerHTML = `<div class="donate discord-box">
@@ -453,6 +454,7 @@ function discordPage(){
     ${invite ? `<a class="btn btn-discord" href="${esc(invite)}" target="_blank" rel="noopener noreferrer">Entrar no servidor do Discord</a>` : '<span class="sub">Link do servidor do Discord ainda não configurado.</span>'}
   </div>`;
 }
+
 /* ===== CONTROLE DO MENU LATERAL MOBILE E BARRA DE PESQUISA NO HEADER ===== */
 const drawer = document.getElementById("mobile-drawer");
 const backdrop = document.getElementById("drawer-backdrop");
@@ -527,9 +529,22 @@ searchInput?.addEventListener("keydown", e => {
   }
 });
 
+function ensureDiscordLinks(){
+  document.querySelectorAll('a[href="#/doar"], [data-nav="doar"]').forEach(donateLink => {
+    const parent = donateLink.parentElement;
+    if (!parent || parent.querySelector('a[href="#/discord"], [data-nav="discord"]')) return;
+    const link = document.createElement("a");
+    link.href = "#/discord";
+    link.dataset.nav = "discord";
+    link.textContent = "Discord";
+    parent.insertBefore(link, donateLink);
+  });
+}
+
 function render(){
   closeDrawer();
   document.querySelectorAll('a[href^="#/categorias"], a[href^="#/catalogo"], [data-nav="categorias"], [data-nav="catalogo"]').forEach(el => el.remove());
+  ensureDiscordLinks();
   const hashPath = location.hash.replace(/^#/, "").replace(/^\/+/, "");
   const [page = "", a] = hashPath.split("/");
   document.querySelectorAll("[data-nav]").forEach(l => l.classList.toggle("on", l.dataset.nav === (page === "filme" ? "" : page)));
@@ -537,6 +552,7 @@ function render(){
   else if (page === "series") catalogByType("serie");
   else if (page === "filme") movie(a);
   else if (page === "pedidos") requestsPage();
+  else if (page === "discord") discordPage();
   else if (page === "doar") donate();
   else home();
 }
@@ -552,6 +568,7 @@ if (document.readyState === "loading") {
 } else {
   load();
 }
+
 (function initCustomFilterSelects() {
   const arrowSvg = `
     <svg class="custom-select-arrow" xmlns="http://w3.org" width="14" height="14"
