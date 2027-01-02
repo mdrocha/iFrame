@@ -1,4 +1,5 @@
 /* ===== CONFIGURAÇÃO ===== */
+const DISCORD_URL = "https://discord.gg";
 const DONATION_URL = "";
 const REQUEST_EMAIL = "cinetek@proton.me";
 /* ======================== */
