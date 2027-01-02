@@ -614,3 +614,11 @@ footer{
   font-size:13px;
   font-weight:700;
 }
+function discordPage(){
+  const invite = String(DISCORD_URL || "").trim();
+  app.innerHTML = `<div class="donate discord-box">
+    <h1>Comunidade no Discord</h1>
+    <p>O Discord é o nosso canal oficial para avisar sobre <b>atualizações do catálogo</b>, novidades, correções e melhorias no site. Se o iFrame algum dia sair do ar ou mudar de endereço, é por lá que vamos avisar primeiro e manter todo mundo informado.</p>
+    ${invite ? `<a class="btn btn-discord" href="${esc(invite)}" target="_blank" rel="noopener noreferrer">Entrar no servidor do Discord</a>` : '<span class="sub">Link do servidor do Discord ainda não configurado.</span>'}
+  </div>`;
+}
